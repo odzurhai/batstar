@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  /* Гүн дулаахан хар */
+  --ink: #0E0B10;
+  --plum: #1B1518;
+  --plum-2: #241A1C;
+
+  /* Металл алтан палитр */
+  --gold: #D4AF37;
+  --gold-bright: #F4E4A6;
+  --gold-deep: #9A7B22;
+  --gold-soft: #E7C976;
+
+  --steel: #8B8178;
+  --glass: #F2ECE3;
+  --line: rgba(212, 175, 55, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(212, 175, 55, 0.08), transparent 60%),
+    var(--ink);
+  color: var(--glass);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bs-display {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.bs-mono {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--gold-deep);
+}
+
+/* Металл алтан текст — голд нь гэрэлтсэн зураастай */
+.bs-amber {
+  background: linear-gradient(
+    100deg,
+    var(--gold-deep) 0%,
+    var(--gold) 18%,
+    var(--gold-bright) 34%,
+    #FFF8E1 42%,
+    var(--gold-bright) 50%,
+    var(--gold) 66%,
+    var(--gold-deep) 82%,
+    var(--gold-bright) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+}
+
+.bs-section {
+  padding: 7rem 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .bs-section {
+    padding: 4.5rem 1.25rem;
+  }
+}
+
+/* Автомат машины нүх — металл хүрээтэй */
+.bs-slot {
+  position: relative;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(160deg, rgba(244, 228, 166, 0.05), rgba(14, 11, 16, 0.5));
+  overflow: hidden;
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bs-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(244, 228, 166, 0.18) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.bs-slot:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px -25px rgba(212, 175, 55, 0.35);
+}
+
+.bs-slot:hover::after {
+  transform: translateX(120%);
+}
+
+/* Үнэртний шил — металл алтан */
+.bs-bottle {
+  width: 34px;
+  height: 52px;
+  border-radius: 5px 5px 8px 8px;
+  background: linear-gradient(
+    180deg,
+    #FFF8E1 0%,
+    var(--gold-bright) 22%,
+    var(--gold) 50%,
+    var(--gold-deep) 100%
+  );
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), inset -2px 0 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.bs-bottle::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 9px;
+  background: var(--steel);
+  border-radius: 2px;
+}
+
+/* Металл алтан товч — гялбаа гүйдэг */
+.bs-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  color: #1A1206;
+  font-weight: 700;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(
+    100deg,
+    var(--gold-deep) 0%,
+    var(--gold) 28%,
+    #FFF8E1 48%,
+    var(--gold-bright) 54%,
+    var(--gold) 72%,
+    var(--gold-deep) 100%
+  );
+  box-shadow: 0 4px 20px -6px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.bs-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transition: left 0.6s ease;
+}
+
+.bs-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px -6px rgba(212, 175, 55, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.bs-btn:hover::before {
+  left: 130%;
+}
+
+.bs-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.9rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-soft);
+  border-radius: 3px;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.bs-btn-ghost:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Логоны вотермарк — металл алтан */
+.bs-watermark {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("/logo.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(70vw, 620px);
+  opacity: 0.06;
+}
+
+body > main {
+  position: relative;
+  z-index: 1;
+}
